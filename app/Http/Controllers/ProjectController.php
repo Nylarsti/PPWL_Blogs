@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use App\Models\Category;
 use App\Models\Project;
 use App\Models\Technology;
@@ -69,7 +70,11 @@ class ProjectController extends Controller
 
         return view('portofolio.projects-index', [
             'projects' => $query->paginate(9)->withQueryString(),
-            'categories' => Category::whereNotNull('slug')->orderBy('name')->get(),
+
+            'categories' => Cache::remember('portfolio.categories', 3600, fn () =>
+                Category::whereNotNull('slug')->orderBy('name')->get()
+            ),
+
             'technologies' => Technology::whereNotNull('slug')->orderBy('name')->get(),
             'isAdminProjectList' => $isAdminProjectList,
             'projectsIndexRoute' => $isAdminProjectList ? 'post.projects.index' : 'projects.index',

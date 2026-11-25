@@ -1,4 +1,3 @@
-
 <?php
 
 use App\Http\Controllers\ProfileController;
@@ -9,11 +8,27 @@ use App\Http\Controllers\ProjectGalleryController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Admin\ContactAdminController;
+use App\Http\Controllers\ExperienceController;
+use App\Http\Controllers\EducationController;
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
-Route::view('/experience', 'portofolio.experience')->name('experience.index');
-Route::view('/education', 'portofolio.education')->name('education.index');
+
+// Halaman Experience dan Education
+Route::get('/experience', [ExperienceController::class, 'index'])
+    ->name('experience.index');
+
+Route::get('/education', [EducationController::class, 'index'])
+    ->name('education.index');
+
+// Menghapus Cache
+Route::delete('/experience/cache', [ExperienceController::class, 'clearCache'])
+    ->middleware(['auth', 'admin'])
+    ->name('experience.cache.clear');
+
+Route::delete('/education/cache', [EducationController::class, 'clearCache'])
+    ->middleware(['auth', 'admin'])
+    ->name('education.cache.clear');
 
 // Halaman utama
 Route::get('/', function () {

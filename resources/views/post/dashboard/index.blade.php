@@ -124,5 +124,136 @@
         </ul>
     </section>
 
+    {{-- Status Cache --}}
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
+
+        <div class="mb-5">
+            <h2 class="text-lg font-semibold text-slate-900">
+                Status Cache
+            </h2>
+        </div>
+
+        <div class="space-y-4">
+
+            {{-- Cache Experience --}}
+            <div class="flex flex-col gap-3 rounded-xl bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+
+                <div>
+                    <h3 class="font-semibold text-slate-800">
+                        Experience
+                    </h3>
+
+                    <p class="text-sm text-slate-500">
+                        Status penyimpanan Cache Experience
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    @if ($experienceCacheStatus)
+                        <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                            Tersimpan
+                        </span>
+                    @else
+                        <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+                            Belum Tersimpan
+                        </span>
+                    @endif
+
+                    <form action="{{ route('experience.cache.clear') }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit"
+                            class="rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700">
+                            Hapus Cache
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            {{-- Cache Education --}}
+            <div class="flex flex-col gap-3 rounded-xl bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
+
+                <div>
+                    <h3 class="font-semibold text-slate-800">
+                        Education
+                    </h3>
+
+                    <p class="text-sm text-slate-500">
+                        Status penyimpanan Cache Education
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    @if ($educationCacheStatus)
+                        <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-semibold text-green-700">
+                            Tersimpan
+                        </span>
+                    @else
+                        <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-semibold text-red-700">
+                            Belum Tersimpan
+                        </span>
+                    @endif
+
+                    <form action="{{ route('education.cache.clear') }}" method="POST">
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit"
+                            class="rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700">
+                            Hapus Cache
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- Queue Status --}}
+    <section class="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
+
+        <h2 class="mb-2 text-lg font-semibold text-slate-900">
+            Queue Status
+        </h2>
+
+        <p class="mb-5 text-sm text-slate-500">
+            Pantau jumlah Job yang menunggu dan gagal diproses.
+        </p>
+
+        <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+            {{-- Pending Jobs --}}
+            <div class="rounded-xl bg-blue-50 p-5">
+                <p class="text-sm font-medium text-blue-700">
+                    Pending Jobs
+                </p>
+
+                <p class="mt-2 text-3xl font-bold text-blue-900">
+                    {{ $pendingJobs }}
+                </p>
+
+                <p class="mt-1 text-xs text-blue-600">
+                    Job yang menunggu diproses
+                </p>
+            </div>
+
+            {{-- Failed Jobs --}}
+            <div class="rounded-xl bg-red-50 p-5">
+                <p class="text-sm font-medium text-red-700">
+                    Failed Jobs
+                </p>
+
+                <p class="mt-2 text-3xl font-bold text-red-900">
+                    {{ $failedJobs }}
+                </p>
+
+                <p class="mt-1 text-xs text-red-600">
+                    Job yang gagal dijalankan
+                </p>
+            </div>
+
+        </div>
+    </section>
+
 </div>
 @endsection
