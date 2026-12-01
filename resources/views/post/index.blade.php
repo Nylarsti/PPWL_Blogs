@@ -96,7 +96,7 @@
 
                         {{-- Nomor Urut --}}
                         <div class="w-11 h-11 shrink-0 flex items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 font-bold text-sm group-hover:bg-indigo-100 transition">
-                            {{ $posts->firstItem() + $loop->index }}
+                            {{ ($posts->firstItem() + $loop->index) . '.' }}
                         </div>
 
                         {{-- Informasi Post --}}

@@ -86,8 +86,12 @@ Route::prefix('post')->name('post.')->middleware('auth')->group(function () {
         ->name('contacts.show');
 });
 
-// Route CRUD Blog Posts (wajib login)
+// Halaman daftar dan detail post bisa diakses tanpa login
+Route::resource('post', PostController::class)->only(['index', 'show']);
+
+// Halaman pengelolaan post tetap membutuhkan login
 Route::resource('post', PostController::class)
+    ->except(['index', 'show'])
     ->middleware('auth');
 
 // Route Profile dari Laravel Breeze

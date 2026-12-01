@@ -21,7 +21,7 @@ class TestQueueJob implements ShouldQueue
      */
     public function handle(): void
     {
-        Log::info('TestQueueJob berhasil dijalankan!');
+        throw new \Exception('Simulasi Job gagal!');
     }
 
     /**
