@@ -10,6 +10,7 @@ use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Admin\ContactAdminController;
 use App\Http\Controllers\ExperienceController;
 use App\Http\Controllers\EducationController;
+use App\Http\Controllers\CategoryController;
 
 Route::get('/projects', [ProjectController::class, 'index'])->name('projects.index');
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
@@ -49,6 +50,7 @@ Route::prefix('post')->name('post.')->middleware('auth')->group(function () {
     Route::get('projects', [ProjectController::class, 'index'])
         ->middleware('admin')
         ->name('projects.index');
+
     Route::get('projects/create', [ProjectController::class, 'create'])->name('projects.create');
     Route::post('projects', [ProjectController::class, 'store'])->name('projects.store');
     Route::get('projects/{project}/edit', [ProjectController::class, 'edit'])
@@ -84,6 +86,23 @@ Route::prefix('post')->name('post.')->middleware('auth')->group(function () {
     Route::get('/contacts/{contact}', [ContactAdminController::class, 'show'])
         ->middleware('admin')
         ->name('contacts.show');
+
+    // Admin Categories
+    Route::get('categories', [CategoryController::class, 'index'])
+        ->middleware('admin')
+        ->name('categories.index');
+    Route::post('categories', [CategoryController::class, 'store'])
+        ->middleware('admin')
+        ->name('categories.store');
+    Route::get('categories/{category}/edit', [CategoryController::class, 'edit'])
+        ->middleware('admin')
+        ->name('categories.edit');
+    Route::put('categories/{category}', [CategoryController::class, 'update'])
+        ->middleware('admin')
+        ->name('categories.update');
+    Route::delete('categories/{category}', [CategoryController::class, 'destroy'])
+        ->middleware('admin')
+        ->name('categories.destroy');
 });
 
 // Halaman daftar dan detail post bisa diakses tanpa login
