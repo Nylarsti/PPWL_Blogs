@@ -10,6 +10,6 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertRedirect(route('post.index'));
+        $response->assertRedirect(route('projects.index'));
     }
 }

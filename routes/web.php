@@ -16,29 +16,23 @@ Route::get('/projects', [ProjectController::class, 'index'])->name('projects.ind
 Route::get('/projects/{project}', [ProjectController::class, 'show'])->name('projects.show');
 
 // Halaman Experience dan Education
-Route::get('/experience', [ExperienceController::class, 'index'])
-    ->name('experience.index');
+Route::get('/experience', [ExperienceController::class, 'index']) ->name('experience.index');
 
-Route::get('/education', [EducationController::class, 'index'])
-    ->name('education.index');
+Route::get('/education', [EducationController::class, 'index']) ->name('education.index');
 
 // Menghapus Cache
-Route::delete('/experience/cache', [ExperienceController::class, 'clearCache'])
-    ->middleware(['auth', 'admin'])
-    ->name('experience.cache.clear');
+Route::delete('/experience/cache', [ExperienceController::class, 'clearCache']) ->middleware(['auth', 'admin']) ->name('experience.cache.clear');
 
-Route::delete('/education/cache', [EducationController::class, 'clearCache'])
-    ->middleware(['auth', 'admin'])
-    ->name('education.cache.clear');
+Route::delete('/education/cache', [EducationController::class, 'clearCache']) ->middleware(['auth', 'admin']) ->name('education.cache.clear');
 
 // Halaman utama
 Route::get('/', function () {
-    return redirect()->route('post.index');
+    return redirect()->route('projects.index');
 });
 
 // Dashboard setelah login
 Route::get('/dashboard', function () {
-    return redirect()->route('post.index');
+    return redirect()->route('post.dashboard');
 })->middleware('auth')->name('dashboard');
 
 Route::get('/post/profile-saya', function () {
