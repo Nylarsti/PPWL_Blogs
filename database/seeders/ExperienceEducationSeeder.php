@@ -16,7 +16,7 @@ class ExperienceEducationSeeder extends Seeder
                 'company' => 'UGM Residence',
                 'description' => 'Membantu dalam desain grafis untuk berbagai kegiatan dan publikasi.',
                 'start_date' => '2025-10-01',
-                'end_date' => null,
+                'end_date' => '2026-06-30',
             ],
             [
                 'position' => 'Internship Web Developer',
