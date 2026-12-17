@@ -7,16 +7,15 @@ use Illuminate\Database\Seeder;
 
 class RandomPostSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-        for ($i = 0; $i < 25; $i++) {
-            Post::create([
-                'title' => fake()->sentence(3),
-                'description' => fake()->paragraph(),
-            ]);
+        for ($i = 1; $i <= 25; $i++) {
+            Post::firstOrCreate(
+                ['title' => "Uji Blog {$i}"],
+                [
+                    'description' => "Ini adalah konten pengujian untuk Uji Blog {$i}.",
+                ]
+            );
         }
     }
 }
