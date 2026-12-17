@@ -184,5 +184,25 @@
             @endforelse
         </div>
     </section>
+
+    <section class="rounded-xl border border-red-200 bg-white p-6 shadow-sm sm:p-8">
+        <h2 class="mb-2 text-lg font-bold text-red-700">Hapus Project</h2>
+
+        @error('project')
+            <p class="mb-4 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+
+        <form action="{{ route('post.projects.destroy', $project) }}"
+            method="POST"
+            onsubmit="return confirm('Yakin ingin menghapus project ini beserta seluruh gambarnya?')">
+            @csrf
+            @method('DELETE')
+
+            <button type="submit"
+                class="rounded-lg bg-red-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-red-700">
+                Hapus Project
+            </button>
+        </form>
+    </section>
 </div>
 @endsection
