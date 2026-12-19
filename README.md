@@ -1,66 +1,267 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Web MyProject — UAS Praktikum Pemrograman Web Lanjut
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi **MyProject** berisi web portofolio dan blog post berbasis **Laravel 12** yang dikembangkan untuk memenuhi Ujian Akhir Semester Mata Kuliah **Praktikum Pemrograman Web Lanjut**, Program Studi Teknologi Rekayasa Perangkat Lunak, Sekolah Vokasi, Universitas Gadjah Mada.
 
-## About Laravel
+- **Nama:** Nayla Larasati
+- **NIM:** 25/567644/SV/27217
+- **Live Server:**
+  - http://43.173.28.249:8016/
+  - http://43.133.145.99:8016/
+- **Hash Commit Video:** `c4f5b4c`
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Video UAS
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **Video YouTube Demo & Bedah Kode:** https://youtu.be/GiNjlW_iLHs
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Deskripsi Domain
 
-## Learning Laravel
+Aplikasi ini mengambil domain **Portofolio & Blog Post** untuk menampilkan karya, pengalaman magang (*Experience*), riwayat pendidikan (*Education*), keahlian (*Skills*), mengunggah blog, dan menerima pesan dari pengunjung.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Fitur Utama
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+- **Halaman Publik (Visitor):**
+  - Beranda profil, daftar keahlian, pengalaman, dan pendidikan.
+  - Daftar proyek dengan *pagination*, pencarian (*search*), filter kategori, filter teknologi/tag, dan pengurutan (*sorting*).
+  - Halaman daftar artikel Blog Post (data contoh di-*generate* melalui `RandomPostSeeder`).
+  - Halaman detail proyek beserta galeri gambar (`project_images`).
+  - Form kontak yang dilindungi CSRF, *rate limiting* (`throttle:3,1`), dan pemrosesan notifikasi menggunakan Queue.
+- **Panel Admin (Authenticated):**
+  - Autentikasi login dengan middleware `auth`.
+  - Dashboard ringkasan data.
+  - Manajemen CRUD Proyek (termasuk upload & penggantian thumbnail dengan penghapusan file lama otomatis, serta galeri gambar), Blog Post / Artikel, Kategori, Teknologi, Pengalaman, Pendidikan, Keahlian, dan Pesan Masuk.
+- **Performa, Keamanan & Pengujian:**
+  - *Caching* data publik dengan invalidasi otomatis (`Cache::forget`) saat data diperbarui.
+  - *Queue* berbasis database (`QUEUE_CONNECTION=database`) untuk *background job*.
+  - REST API dengan format JSON dan *rate limiting*.
+  - Pengujian otomatis menggunakan `php artisan test`.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Entity Relationship Diagram (ERD)
 
-## Laravel Sponsors
+```mermaid
+erDiagram
+    categories ||--o{ projects : "has many"
+    projects ||--o{ project_images : "has many"
+    projects ||--o{ project_technology : "has many"
+    technologies ||--o{ project_technology : "has many"
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+    users {
+        bigint id PK
+        varchar name
+        varchar email
+        timestamp email_verified_at
+        varchar password
+        varchar remember_token
+        varchar role
+        varchar photo
+        timestamp created_at
+        timestamp updated_at
+    }
 
-### Premium Partners
+    categories {
+        bigint id PK
+        varchar name
+        varchar slug
+        timestamp created_at
+        timestamp updated_at
+    }
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+    projects {
+        bigint id PK
+        bigint category_id FK
+        varchar title
+        varchar slug
+        varchar short_description
+        text description
+        varchar thumbnail
+        varchar status
+        date project_date
+        tinyint is_featured
+        varchar project_url
+        varchar repository_url
+        timestamp created_at
+        timestamp updated_at
+    }
 
-## Contributing
+    project_images {
+        bigint id PK
+        bigint project_id FK
+        varchar image
+        varchar caption
+        int sort_order
+        timestamp created_at
+        timestamp updated_at
+    }
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+    technologies {
+        bigint id PK
+        varchar name
+        varchar slug
+        timestamp created_at
+        timestamp updated_at
+    }
 
-## Code of Conduct
+    project_technology {
+        bigint project_id PK, FK
+        bigint technology_id PK, FK
+    }
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+    posts {
+        bigint id PK
+        varchar title
+        text description
+        timestamp created_at
+        timestamp updated_at
+    }
 
-## Security Vulnerabilities
+    contacts {
+        bigint id PK
+        varchar name
+        varchar email
+        varchar subject
+        text message
+        tinyint is_read
+        timestamp created_at
+        timestamp updated_at
+    }
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+    experiences {
+        bigint id PK
+        varchar position
+        varchar company
+        text description
+        date start_date
+        date end_date
+        timestamp created_at
+        timestamp updated_at
+    }
 
-## License
+    educations {
+        bigint id PK
+        varchar institution
+        varchar degree
+        varchar field_of_study
+        text description
+        date start_date
+        date end_date
+        timestamp created_at
+        timestamp updated_at
+    }
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+    skills {
+        bigint id PK
+        varchar name
+        tinyint proficiency
+        timestamp created_at
+        timestamp updated_at
+    }
+```
+
+## Cara Instalasi (Lokal)
+
+### Prasyarat
+
+- PHP >= 8.2
+- Composer
+- Node.js & NPM
+- MySQL / MariaDB
+
+### Langkah Instalasi
+
+1. **Clone repository:**
+   ```bash
+   git clone https://gitlab.com/Nylarsti/portofolio
+   cd portofolio
+   ```
+
+2. **Install dependensi PHP dan JavaScript:**
+   ```bash
+   composer install
+   npm install && npm run build
+   ```
+
+3. **Salin file environment dan generate key:**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+4. **Konfigurasi `.env`:**
+   Sesuaikan koneksi database dan pastikan konfigurasi queue menggunakan database:
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=laravel
+   DB_USERNAME=root
+   DB_PASSWORD=
+
+   QUEUE_CONNECTION=database
+   ```
+
+5. **Jalankan migrasi, seeder, dan storage link:**
+   ```bash
+   php artisan migrate:fresh --seed
+   php artisan db:seed --class=ExperienceEducationSeeder
+   php artisan db:seed --class=RandomPostSeeder
+   php artisan storage:link
+   ```
+
+6. **Jalankan aplikasi dan queue worker:**
+   ```bash
+   php artisan serve
+   # Pada terminal terpisah:
+   php artisan queue:work
+   ```
+
+7. **Jalankan Feature Test:**
+   ```bash
+   php artisan test
+   ```
+
+## Akun Admin Contoh
+
+Gunakan akun berikut untuk masuk ke panel admin (`/login`):
+
+- **Email:** `admin@example.com`
+- **Password:** `password123`
+
+## Daftar Endpoint API
+
+Semua endpoint API mengembalikan respons berformat JSON dan dilindungi oleh *rate limiting* (HTTP `429 Too Many Requests` jika melebihi batas).
+
+| Method | Endpoint | Deskripsi |
+| :--- | :--- | :--- |
+| `GET` | `/api/projects` | Menampilkan daftar seluruh proyek beserta kategori dan teknologi |
+| `GET` | `/api/projects/{slug}` | Menampilkan detail satu proyek berdasarkan slug |
+| `GET` | `/api/categories` | Menampilkan daftar seluruh kategori proyek |
+| `GET` | `/api/technologies` | Menampilkan daftar seluruh teknologi/tag |
+
+## Catatan Deployment (Docker Compose)
+
+Aplikasi telah di-*deploy* ke server praktikum menggunakan **Docker Compose** dan dapat diakses melalui:
+
+- **URL Utama:** `http://43.173.28.249:8016/`
+- **URL Alternatif:** `http://43.133.145.99:8016/`
+
+### Arsitektur Container
+
+- **`app`**: Aplikasi Laravel 12 yang diekspos pada port `8016` (`8016:80`).
+- **`queue`**: Worker Laravel untuk memproses *background job*.
+- **`db`**: Database **MariaDB 11.4**.
+
+### Perintah Deployment di Server
+
+```bash
+# Build dan jalankan seluruh container di background
+docker compose up -d --build
+
+# Jalankan migrasi, seeder, storage link, dan bersihkan cache
+docker compose exec app php artisan migrate --seed --force
+docker compose exec app php artisan db:seed --class=ExperienceEducationSeeder --force
+docker compose exec app php artisan db:seed --class=RandomPostSeeder --force
+docker compose exec app php artisan storage:link
+docker compose exec app php artisan optimize:clear
+
+# Verifikasi status seluruh container
+docker compose ps
+```
